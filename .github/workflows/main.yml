@@ -27,7 +27,7 @@ jobs:
       - name: Fix Java version and Build APK
         working-directory: SideClicker
         run: |
-          echo 'subprojects { tasks.withType<JavaCompile>().configureEach { sourceCompatibility = "17"; targetCompatibility = "17" } }' >> build.gradle.kts
+          echo 'android { compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 } }' >> app/build.gradle.kts
           gradle assembleDebug
 
       - name: Upload APK
